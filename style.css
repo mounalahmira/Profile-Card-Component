@@ -1,97 +1,105 @@
-/* Font */
-@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@100..900&display=swap');
+/* Font & vars unchanged */
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;700&display=swap');
 
-/* VARIABLES */
 :root{
-    --Blue-600: hsl(185, 75%, 39%);
-    --Navy-950: hsl(229, 23%, 23%);
-    --Gray-500: hsl(227, 10%, 46%);
-    --Gray-100: hsl(225, 10%, 92%);
+  --Blue-600: hsl(185, 75%, 39%);
+  --Navy-950: hsl(229, 23%, 23%);
+  --Gray-500: hsl(227, 10%, 46%);
+  --Gray-200: hsl(225, 15%, 90%);
+  --Gray-100: hsl(0 0% 100%); /* white card */
 }
 
-*{
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-/* br{
-    color: blue;
-} */
+*{margin:0;padding:0;box-sizing:border-box}
+
 main{
-    font-family: "Kumbh Sans", sans-serif;
-    width: 100vw;
-    height: 100vh;
-    background-color: var(--Blue-600);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  font-family:"Kumbh Sans",sans-serif;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  background: radial-gradient(1200px 1200px at -20% -20%, hsl(186 72% 50% / .4), transparent 60%),
+              radial-gradient(1200px 1200px at 120% 120%, hsl(186 72% 50% / .4), transparent 60%),
+              var(--Blue-600);
 }
 
-/* main::before{
-    content: '';
-    position: absolute;
-    background: url('images/bg-pattern-top.svg');
-} */
-hr{
-    /* color: var(--Gray-500); */
-    background-color: var(--Gray-100);
-    /* width: 1px; */
-    height: 0.5px;
-}
-#profile-card{
-    width: 400px;
-    background-color: var(--Gray-100);
-    border-radius: 10px;
-    
+/* Card */
+.card{
+  width:min(400px, 92vw);
+  background:var(--Gray-100);
+  border-radius:16px;
+  overflow:hidden;                 /* so the top image corners are rounded */
+  box-shadow:0 25px 40px hsl(229 23% 23% / .25);
+  position:relative;
 }
 
-.card-header {   
-    display: flex;
-    flex-direction: column;
-    align-items: center;  
-    position: relative;
-    bottom: 60px;
-}
-#profile-card img{
-    width: 100%;
-    border-radius: 10px 10px 0 0;
+/* Top patterned area */
+.card-top{
+  height:140px;
+  background:url('./images/bg-pattern-card.svg') center/cover no-repeat;
 }
 
-#profile-card .card-header img{
-    width: 120px;
-    border-radius: 50%;
-    border: 5px solid var(--Gray-100);
+/* Avatar overlap */
+.avatar{
+  position:absolute;
+  left:50%;
+  top:140px;                       /* exactly bottom of .card-top */
+  translate:-50% -50%;
+  width:108px;
+  height:108px;
+  border-radius:50%;
+  border:5px solid var(--Gray-100);
 }
-#profile-card .card-header h1{
-    margin: 1.6rem 0 0.5rem 0 ;
-    font-size: 25px;
-    color: var(--Navy-950);
-    font-weight: 700;
+
+/* Body */
+.card-body{
+  padding:56px 24px 20px;          /* top padding accounts for avatar overlap */
+  text-align:center;
+  border-bottom:1px solid var(--Gray-200);
 }
-#profile-card .card-header h1 span{
-    color: var(--Gray-500);
-    margin-left: 20px;
-    font-weight: 400;
+
+.name{
+  font-size:1.25rem;
+  font-weight:700;
+  color:var(--Navy-950);
+  display:inline-flex;
+  gap:.6rem;
+  align-items:baseline;
 }
-#profile-card .card-header p{
-    margin-bottom: 1.5rem;
-    color: var(--Gray-500);
+
+.age{
+  color:var(--Gray-500);
+  font-weight:400;
 }
-#profile-card .stats{
-    margin-top: -20px;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    margin : 1.6rem 0;
+
+.location{
+  margin-top:.5rem;
+  color:var(--Gray-500);
+  font-size:.95rem;
 }
-#profile-card .stats .stat{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+
+/* Stats */
+.card-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  text-align:center;
+  padding:20px 24px 24px;
+  gap:8px;
 }
-#profile-card .stats .stat h2{ 
-    color: var(--Navy-950);
+
+.card-stats h2{
+  font-size:1.1rem;
+  color:var(--Navy-950);
+  font-weight:700;
 }
-#profile-card .stats .stat p{
-    color: var(--Gray-500);
+
+.card-stats p{
+  margin-top:4px;
+  color:var(--Gray-500);
+  font-size:.7rem;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+/* Small screens: slightly smaller avatar */
+@media (max-width:360px){
+  .avatar{ width:96px; height:96px; }
 }
